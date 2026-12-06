@@ -36,6 +36,11 @@ main() {
     local _arch="$RETVAL"
     assert_nz "$_arch" "arch"
 
+    # The static ARM64 Linux release also runs on glibc systems.
+    if [ "$_arch" = aarch64-unknown-linux-gnu ]; then
+        _arch=aarch64-unknown-linux-musl
+    fi
+
     local _ext=".tar.gz"
     case "$_arch" in
         *windows*)
